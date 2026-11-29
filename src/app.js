@@ -3225,9 +3225,28 @@ function printElement(elementId, title = "Print") {
             padding: ${isReceipt ? "4px" : "20px"} !important;
           }
 
+          ${isReceipt ? `
+            .receipt-content,
+            .receipt-content * {
+              color: #000000 !important;
+              font-weight: 700 !important;
+            }
+            .receipt-brand-header h2,
+            .receipt-title,
+            .receipt-total-line.grand,
+            .receipt-total-line.grand * {
+              font-weight: 900 !important;
+            }
+            .receipt-content thead th {
+              background: #000000 !important;
+              color: #ffffff !important;
+            }
+          ` : ""}
+
           .table-wrap {
             overflow: visible !important;
           }
+
 
           table {
             page-break-inside: auto;
