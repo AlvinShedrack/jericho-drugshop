@@ -3188,7 +3188,7 @@ function printElement(elementId, title = "Print") {
         <style>
           @page {
             size: ${isReceipt ? "80mm auto" : "A4 portrait"};
-            margin: ${isReceipt ? "4mm" : "10mm"};
+            margin: 0;
           }
 
           html,
@@ -3203,7 +3203,7 @@ function printElement(elementId, title = "Print") {
           }
 
           body {
-            padding: ${isReceipt ? "2mm" : "10mm"} !important;
+            padding: ${isReceipt ? "4mm" : "10mm"} !important;
           }
 
           .no-print,
