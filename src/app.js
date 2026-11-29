@@ -2419,10 +2419,22 @@ function reportStyles() {
       .approval-line { display: block; border-bottom: 1px solid #0f172a; height: 24px; margin-top: 10px; }
       .footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid #bfdbfe; color: #64748b; font-size: 10px; display: flex; justify-content: space-between; gap: 18px; }
       @media print {
-        body { background: #ffffff; }
-        .report-page { max-width: none; padding: 0; }
-        a[href]::after { content: "" !important; }
-        @page { size: A4 portrait; margin: 12mm; }
+        @page {
+          size: 80mm auto !important;
+          margin: 0 !important;
+        }
+      
+        #receiptModal,
+        .receipt-card,
+        .receipt-content {
+          width: 80mm !important;
+          max-width: 80mm !important;
+          margin: 0 auto !important;
+        }
+      
+        .receipt-content {
+          padding: 4mm !important;
+        }
       }
     </style>
   `;
