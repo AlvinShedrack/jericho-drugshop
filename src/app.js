@@ -3182,7 +3182,8 @@ function printElement(elementId, title = "Print") {
   const element = $(elementId);
   if (!element) return showToast("Nothing to print.");
 
-  const printWindow = window.open("", "_blank", "width=900,height=1100");
+  const isReceipt = elementId === "receiptContent";
+  const printWindow = window.open("", "_blank", isReceipt ? "width=420,height=700" : "width=900,height=1100");
 
   printWindow.document.write(`
     <!DOCTYPE html>
@@ -3192,8 +3193,8 @@ function printElement(elementId, title = "Print") {
         <link rel="stylesheet" href="./src/styles.css" />
         <style>
           @page {
-            size: A4;
-            margin: 0;
+            size: ${isReceipt ? "80mm auto" : "A4 portrait"};
+            margin: ${isReceipt ? "4mm" : "10mm"};
           }
 
           html,
@@ -3201,11 +3202,14 @@ function printElement(elementId, title = "Print") {
             margin: 0 !important;
             padding: 0 !important;
             background: white !important;
+            color: #0f172a !important;
+            font-family: ${isReceipt ? "'Courier New', Courier, monospace" : "Arial, sans-serif"} !important;
+            font-size: ${isReceipt ? "12px" : "12px"} !important;
+            line-height: 1.35 !important;
           }
 
           body {
-            padding: 10mm !important;
-            font-family: Arial, sans-serif;
+            padding: ${isReceipt ? "2mm" : "10mm"} !important;
           }
 
           .no-print,
@@ -3221,6 +3225,10 @@ function printElement(elementId, title = "Print") {
           .receipt-content {
             box-shadow: none !important;
             border: none !important;
+            width: ${isReceipt ? "100%" : "auto"} !important;
+            max-width: ${isReceipt ? "72mm" : "none"} !important;
+            margin: ${isReceipt ? "0 auto" : "0"} !important;
+            padding: ${isReceipt ? "4px" : "20px"} !important;
           }
 
           .table-wrap {
@@ -3255,7 +3263,6 @@ function printElement(elementId, title = "Print") {
 
   printWindow.document.close();
 }
-
 async function markReceiptAsPrinted() {
   if (!currentReceiptSale || !currentReceiptSale.id) return;
 
