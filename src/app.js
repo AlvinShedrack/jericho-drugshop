@@ -195,7 +195,10 @@ function requireRole(roles) {
 function isDispenser() {
   return currentUser?.role === "Dispenser";
 }
-
+function getReceiptCashierName(user) {
+  if (!user) return "System User";
+  return user.name || user.role || "System User";
+}
 function isAdministrator() {
   return currentUser?.role === "Administrator";
 }
@@ -1416,7 +1419,9 @@ async function completeSale() {
     paymentMethod: $("salePaymentMethod").value,
     saleType,
     cashierId: currentUser.id,
-    cashierName: currentUser.name,
+    cashierName: editingSaleId
+      ? (originalSale.cashierName || getReceiptCashierName(currentUser))
+      : getReceiptCashierName(currentUser),
     subtotal,
     discount,
     total,
@@ -1470,7 +1475,11 @@ async function completeSale() {
 
 function showReceipt(sale) {
   currentReceiptSale = sale;
-
+  const displayCashier =
+    currentUser?.name ||
+    sale.cashierName ||
+    currentUser?.role ||
+    "System User";
   const subtotal = Number(sale.subtotal || sale.total || 0);
   const discount = Number(sale.discount || 0);
   const total = Number(sale.total || 0);
@@ -1502,7 +1511,7 @@ function showReceipt(sale) {
 
         <div>
           <strong>Cashier:</strong>
-          <span>${escapeHtml(sale.cashierName)}</span>
+          <span>${escapeHtml(displayCashier)}</span>
         </div>
 
         <div>
